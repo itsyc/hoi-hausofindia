@@ -1,8 +1,36 @@
+import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
+import { buildProductJsonLd } from '@/lib/agent-content'
 import ProductViewer from './ProductViewer'
 
 export const dynamic = 'force-dynamic'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}): Promise<Metadata> {
+  const { id } = await params
+  const product = await prisma.product.findUnique({
+    where: { id },
+    select: { id: true, title: true, description: true, series: true },
+  })
+
+  if (!product) {
+    return {
+      title: 'Product Not Found | HAUS OF INDIA',
+    }
+  }
+
+  return {
+    title: `${product.title} (${product.series}) | HAUS OF INDIA`,
+    description: product.description,
+    alternates: {
+      canonical: `/product/${product.id}`,
+    },
+  }
+}
 
 export default async function ProductPage({ 
   params,
@@ -30,11 +58,21 @@ export default async function ProductPage({
     notFound()
   }
 
+  const productJsonLd = buildProductJsonLd(product)
+
   return (
-    <ProductViewer 
-      product={product} 
-      initialVariantId={initialVariantId} 
-      allProducts={allProducts} 
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      <ProductViewer 
+        product={product} 
+        initialVariantId={initialVariantId} 
+        allProducts={allProducts} 
+      />
+    </>
   )
 }

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -5,9 +6,27 @@ import ShopVariantCard from '@/components/ShopVariantCard'
 import HomeLineupSection from '@/components/HomeLineupSection'
 import TestimonialCarousel from '@/components/TestimonialCarousel'
 import ScrollingBanner from '@/components/ScrollingBanner'
+import { buildHomeJsonLd } from '@/lib/agent-content'
+import { BRAND_INFO, SITE_URL } from '@/lib/site'
 import styles from './page.module.css'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'HAUS OF INDIA | Premium Smart LED TVs (WebOS TV & Android TV)',
+  description:
+    'Shop HAUS OF INDIA 4K Ultra HD WebOS TV and Android TV smart televisions. Built for Indian homes with 35 years of electronics engineering expertise, Dolby Audio, and 2-year warranty support.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'HAUS OF INDIA | Premium Smart LED TVs (WebOS TV & Android TV)',
+    description: BRAND_INFO.description,
+    url: SITE_URL,
+    siteName: BRAND_INFO.name,
+    type: 'website',
+  },
+}
 
 export default async function Home() {
   let products: any[] = []
@@ -55,9 +74,16 @@ export default async function Home() {
 
   const webosStarting = getStartingPricing(webosProduct, 32999, 24749)
   const androidStarting = getStartingPricing(androidProduct, 18999, 15199)
+  const jsonLd = buildHomeJsonLd(products)
 
   return (
     <div className={styles.pageContainer}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       {/* Hero Section */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>

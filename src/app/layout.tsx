@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import AuthProvider from '@/components/AuthProvider'
 import { CartProvider } from '@/components/CartProvider'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { BRAND_INFO, SITE_URL } from '@/lib/site'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -20,8 +21,17 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'HAUS OF INDIA | Premium E-Commerce',
-  description: 'Premium LED TV brand showcasing WebOS TV and Android TV series.',
+  description: BRAND_INFO.description,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    siteName: BRAND_INFO.name,
+    locale: 'en_IN',
+  },
 }
 
 export const viewport: Viewport = {

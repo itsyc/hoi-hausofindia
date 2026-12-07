@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BRAND_INFO } from '@/lib/site'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -12,9 +13,17 @@ export default function Footer() {
             Our 35-year journey from repair technician to manufacturer ensures every component is hand-selected for reliability and performance.
           </p>
           <div className={styles.contactDetails}>
-            <p>📧 support@hausofindia.com</p>
-            <p>📞 +91 7339941812 / +91 9929247772</p>
-            <p>📍 Commercial Space Operations, Kota City Mall, Rajasthan, India</p>
+            <p>
+              📧{' '}
+              <a href={`mailto:${BRAND_INFO.email}`}>{BRAND_INFO.email}</a>
+            </p>
+            <p>
+              📞{' '}
+              <a href={BRAND_INFO.phonePrimaryHref}>{BRAND_INFO.phonePrimary}</a>{' '}
+              /{' '}
+              <a href={BRAND_INFO.phoneSecondaryHref}>{BRAND_INFO.phoneSecondary}</a>
+            </p>
+            <p>📍 {BRAND_INFO.address.full}</p>
           </div>
         </div>
 
@@ -59,7 +68,7 @@ export default function Footer() {
               <Link href="/#catalog">Explore Lineup</Link>
             </li>
             <li>
-              <Link href="/about-us#contact">Contact Us</Link>
+              <Link href="/contact">Contact Us</Link>
             </li>
           </ul>
         </div>

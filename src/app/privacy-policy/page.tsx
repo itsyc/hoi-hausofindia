@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Privacy Policy | HAUS OF INDIA',
-  description: 'Privacy Policy of HAUS OF INDIA. Learn how we handle your personal data securely.'
+  description: 'Privacy Policy of HAUS OF INDIA. Learn how we handle your personal data securely.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 }
 
 export default function PrivacyPolicyPage() {

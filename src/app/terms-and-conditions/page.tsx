@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Terms and Conditions | HAUS OF INDIA',
-  description: 'Terms and Conditions for using HAUS OF INDIA services and purchasing products.'
+  description: 'Terms and Conditions for using HAUS OF INDIA services and purchasing products.',
+  alternates: {
+    canonical: '/terms-and-conditions',
+  },
 }
 
 export default function TermsAndConditionsPage() {

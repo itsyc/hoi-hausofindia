@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Product Disclaimer | HAUS OF INDIA',
-  description: 'Product Disclaimer for HAUS OF INDIA televisions and electronic accessories.'
+  description: 'Product Disclaimer for HAUS OF INDIA televisions and electronic accessories.',
+  alternates: {
+    canonical: '/product-disclaimer',
+  },
 }
 
 export default function ProductDisclaimerPage() {

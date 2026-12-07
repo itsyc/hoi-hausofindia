@@ -1,9 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BRAND_INFO } from '@/lib/site'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'About Us - Our Story | HAUS OF INDIA',
-  description: 'Our 35-year journey from a small electronics repair shop in Rawatbhata to manufacturing HAUS OF INDIA televisions.'
+  description: 'Our 35-year journey from a small electronics repair shop in Rawatbhata to manufacturing HAUS OF INDIA televisions.',
+  alternates: {
+    canonical: '/about-us',
+  },
 }
 
 export default function AboutUsPage() {
@@ -39,9 +44,23 @@ export default function AboutUsPage() {
               Have questions, feedback, or need support? Our technical support team is always ready to assist you.
             </p>
             <div className={styles.contactBox} style={{ marginTop: '16px' }}>
-              <p style={{ margin: 0 }}>📧 Email: support@hausofindia.com</p>
-              <p style={{ margin: '6px 0 0' }}>📞 Phone: +91 7339941812 / +91 9929247772</p>
-              <p style={{ margin: '6px 0 0' }}>📍 Commercial Space Operations, Kota City Mall, Rajasthan, India</p>
+              <p style={{ margin: 0 }}>
+                📧 Email:{' '}
+                <a href={`mailto:${BRAND_INFO.email}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                  {BRAND_INFO.email}
+                </a>
+              </p>
+              <p style={{ margin: '6px 0 0' }}>
+                📞 Phone:{' '}
+                <a href={BRAND_INFO.phonePrimaryHref} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                  {BRAND_INFO.phonePrimary}
+                </a>{' '}
+                /{' '}
+                <a href={BRAND_INFO.phoneSecondaryHref} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                  {BRAND_INFO.phoneSecondary}
+                </a>
+              </p>
+              <p style={{ margin: '6px 0 0' }}>📍 {BRAND_INFO.address.full}</p>
             </div>
           </div>
         </div>

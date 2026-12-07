@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Return and Refund Policy | HAUS OF INDIA',
-  description: 'Return and Refund Policy of HAUS OF INDIA. Details on returns, refunds, and exchanges.'
+  description: 'Return and Refund Policy of HAUS OF INDIA. Details on returns, refunds, and exchanges.',
+  alternates: {
+    canonical: '/return-and-refund-policy',
+  },
 }
 
 export default function ReturnAndRefundPolicyPage() {

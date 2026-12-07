@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Shipping Policy | HAUS OF INDIA',
-  description: 'Shipping Policy for HAUS OF INDIA. Details on dispatch, shipping timelines, and delivery.'
+  description: 'Shipping Policy for HAUS OF INDIA. Details on dispatch, shipping timelines, and delivery.',
+  alternates: {
+    canonical: '/shipping-policy',
+  },
 }
 
 export default function ShippingPolicyPage() {

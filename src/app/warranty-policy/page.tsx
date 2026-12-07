@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from '../policy.module.css'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Warranty Policy | HAUS OF INDIA',
-  description: 'Warranty Policy for HAUS OF INDIA products. Coverage, claims, and resolution guidelines.'
+  description: 'Warranty Policy for HAUS OF INDIA products. Coverage, claims, and resolution guidelines.',
+  alternates: {
+    canonical: '/warranty-policy',
+  },
 }
 
 export default function WarrantyPolicyPage() {
