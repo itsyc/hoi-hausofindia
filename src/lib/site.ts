@@ -1,8 +1,11 @@
 const rawEnvUrl = process.env.NEXT_PUBLIC_BASE_URL?.trim() || process.env.NEXTAUTH_URL?.trim() || ''
 
+const isLocalUrl = (url: string) =>
+  url.includes('localhost') || url.includes('127.0.0.1')
+
 export const SITE_URL = (
-  rawEnvUrl && !rawEnvUrl.includes('localhost')
-    ? rawEnvUrl
+  rawEnvUrl && !isLocalUrl(rawEnvUrl)
+    ? rawEnvUrl.replace(/^http:\/\//i, 'https://')
     : process.env.NODE_ENV === 'development' && rawEnvUrl
       ? rawEnvUrl
       : 'https://hausofindia.com'
